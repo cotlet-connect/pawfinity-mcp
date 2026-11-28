@@ -113,6 +113,78 @@ python3 pawfinity_agent.py tools     # list Cotlet.dev tools
 python3 pawfinity_agent.py serve     # start the stdio MCP server (same as no argument)
 ```
 
+## What you can ask your AI to do in PawFinity
+
+These are real jobs PawFinity users asked about. Cotlet lets ChatGPT, Claude or any MCP client do them in your own signed-in PawFinity account.
+
+### Reminders and rebooking
+
+#### How do I see which PawFinity appointments tomorrow have a reminder that was not sent or failed, and who has not confirmed?
+
+Yes. PawFinity sends 2-way SMS and email reminders on its own. With Cotlet, ChatGPT or Claude reads tomorrow's Calendar in your signed-in PawFinity account and lists every appointment with a reminder not sent or failed, and every client who has not confirmed, so you can call or text them.
+
+Ask your agent: "Which PawFinity appointments tomorrow show a reminder not sent or failed, and which clients have not confirmed? List them so I can call or text."
+
+As an API endpoint: Yes. Save the check as an endpoint in Cotlet and call it every afternoon from n8n, Make or Zapier to email you the list of clients to call.
+
+#### Can AI find PawFinity clients who are due to rebook and draft a rebook text for each?
+
+Yes. With Cotlet, your agent reads visit history in your signed-in PawFinity account, finds clients whose last visit is longer ago than their usual interval and who have no future appointment, and drafts a rebook text for each. Cotlet does not send texts itself. Nothing is sent until you say yes.
+
+Ask your agent: "List PawFinity clients whose last visit was longer ago than their usual interval and who have nothing booked, and draft a rebook text for each."
+
+As an API endpoint: Yes. Save the list as an endpoint in Cotlet and call it every week from n8n, Make or Zapier to get the rebook drafts by email.
+
+### Clients, pets and vaccines
+
+#### How do I find PawFinity clients booked this week with an expired or missing vaccine record?
+
+Yes. PawFinity stores vaccine records on each pet's profile. With Cotlet, ChatGPT or Claude checks the pets booked this week in your signed-in account, lists each dog and owner with an expired or missing vaccine and drafts a request for the update. Nothing is sent until you say yes.
+
+Ask your agent: "Which PawFinity clients booked this week have an expired or missing vaccine record? List dog and owner and draft a request for the update."
+
+As an API endpoint: Yes. Save the check as an endpoint in Cotlet and call it every morning from n8n, Make or Zapier to email you the dogs with a vaccine problem.
+
+#### Can AI list duplicate client files in PawFinity, with the same phone or the same dog name, so I can decide which to keep?
+
+Yes. With Cotlet, ChatGPT or Claude reads the clients and pets in your signed-in PawFinity account and lists files that share a phone number or a dog name, side by side. It only reads. You decide which one to keep and nothing is deleted.
+
+Ask your agent: "List duplicate PawFinity client files with the same phone or the same dog name, side by side, so I can decide which to keep. Delete nothing."
+
+#### How do I get all my PawFinity clients and pets into a sheet as a backup in case I switch software?
+
+Yes. PawFinity imports your clients and pets for free when you move in, and its site shows no data export for the owner. With Cotlet, your agent reads each client and pet in your signed-in account and adds last visit, notes and vaccine dates to your Google Sheet. Nothing is added until you say yes.
+
+Ask your agent: "Export all PawFinity clients and pets with last visit, notes and vaccine dates into my Google Sheet, one row per pet."
+
+As an API endpoint: Yes. Save the read as an endpoint in Cotlet that returns clients and pets as JSON, and call it monthly from n8n, Make or a script to keep a backup.
+
+### Sales, pay and QuickBooks
+
+#### How do I find PawFinity sales that did not reach QuickBooks?
+
+Yes. PawFinity's Quickbooks Connect pushes transactions one way to QuickBooks Online every night and is US only. With Cotlet, your agent reads yesterday's closed sales in PawFinity, compares them with the totals you paste from QuickBooks and lists the transactions that differ. It changes nothing.
+
+Ask your agent: "Compare yesterday's closed PawFinity sales with the totals I paste from QuickBooks and list the transactions that differ."
+
+As an API endpoint: Yes. Save the sales read as an endpoint in Cotlet and call it every morning from n8n, Make or Zapier to compare it with QuickBooks.
+
+#### Can AI show each employee's hours and commission for the last pay period in PawFinity and flag missing clock-outs?
+
+Yes. PawFinity has its own time clock with payroll. With Cotlet, ChatGPT or Claude reads the time clock and payroll pages in your signed-in account, lists hours and commission for each employee for the last pay period and flags shifts with no clock-out. It changes nothing.
+
+Ask your agent: "Show each employee's hours and commission for the last PawFinity pay period and flag any missing clock-outs."
+
+As an API endpoint: Yes. Save the read as an endpoint in Cotlet that returns hours and commission per employee, and call it every pay period from n8n, Make or Zapier.
+
+### Mobile routes
+
+#### Can AI show tomorrow's stops for each van in PawFinity with drive times and gaps over 20 minutes?
+
+Partly. PawFinity's mapping for mobile grooming shows the day's stops on a map. With Cotlet, your agent reads each van's appointments and addresses in your signed-in account, works out drive time between stops where the screen shows none and lists gaps over 20 minutes. It changes nothing.
+
+Ask your agent: "Show tomorrow's PawFinity stops per van in map order with drive time between them and list any gaps over 20 minutes."
+
 ## Questions from PawFinity users
 
 **Does PawFinity have an API?**
